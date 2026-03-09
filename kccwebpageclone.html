@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCC Institute of Technology & Management | Greater Noida</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0B1F4B;--red:#D92B2B;--gold:#E8A020;--cream:#FBF8F3;--dark:#070F1E;--gray:#6B7280;--light:#F3F6FB;--white:#fff}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1a202c;background:#fff;overflow-x:hidden}
+
+/* TOPBAR */
+.topbar{background:var(--navy);padding:8px 0;font-size:11.5px;color:rgba(255,255,255,.7)}
+.topbar .inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.topbar a{color:rgba(255,255,255,.7);text-decoration:none;margin:0 6px;transition:.15s}
+.topbar a:hover{color:var(--gold)}
+
+/* NAVBAR */
+.navbar{background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 2px 24px rgba(0,0,0,.1)}
+.nav-wrap{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo img{height:54px;object-fit:contain}
+.nav-links{display:flex;list-style:none;gap:2px;align-items:center}
+.nav-links>li>a{display:block;padding:9px 12px;font-size:13px;font-weight:600;color:#1a202c;text-decoration:none;border-radius:6px;transition:.15s}
+.nav-links>li>a:hover{background:var(--navy);color:#fff}
+.nav-links>li{position:relative}
+.drop{display:none;position:absolute;top:calc(100%+6px);left:0;background:#fff;min-width:210px;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.15);border:1px solid #e5e7eb;z-index:99;overflow:hidden}
+.nav-links>li:hover .drop{display:block;animation:fd .18s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.drop a{display:block;padding:9px 16px;font-size:12.5px;color:#374151;text-decoration:none;transition:.12s;border-bottom:1px solid #f3f4f6}
+.drop a:last-child{border:none}
+.drop a:hover{background:var(--navy);color:#fff;padding-left:22px}
+.nav-cta{background:var(--red)!important;color:#fff!important;border-radius:8px!important;padding:10px 18px!important}
+.nav-cta:hover{background:#a91b1b!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.burger span{width:22px;height:2px;background:var(--navy);border-radius:2px}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--dark)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center}
+.slide.active{opacity:1}
+.hovl{position:absolute;inset:0;background:linear-gradient(110deg,rgba(7,15,30,.93) 35%,rgba(7,15,30,.3) 100%)}
+.hcontent{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;max-width:1280px;padding:0 24px}
+.hpill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.85);margin-bottom:22px;backdrop-filter:blur(8px)}
+.hpill span{background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
+.hcontent h1{font-family:'Syne',sans-serif;font-size:clamp(38px,5.5vw,74px);font-weight:800;color:#fff;line-height:1.07;max-width:700px;margin-bottom:20px}
+.hcontent h1 em{color:var(--gold);font-style:normal}
+.hcontent p{color:rgba(255,255,255,.75);font-size:17px;max-width:480px;line-height:1.7;margin-bottom:34px}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.btnR{background:var(--red);color:#fff;padding:15px 34px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+.btnR:hover{background:#a91b1b;transform:translateY(-2px)}
+.btnG{border:2px solid rgba(255,255,255,.4);color:#fff;padding:13px 32px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+.btnG:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.hero-stats{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);width:100%;max-width:1280px;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hstat{background:rgba(255,255,255,.09);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px 20px;color:#fff;text-align:center}
+.hstat .n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--gold)}
+.hstat .l{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:3px}
+.sdots{position:absolute;bottom:190px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.sd{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.2s}
+.sd.active{background:#fff;width:28px;border-radius:10px}
+
+/* TICKER */
+.ticker-bar{background:var(--red);padding:11px 0;overflow:hidden}
+.t-inner{display:flex;align-items:center;gap:20px}
+.t-label{background:rgba(0,0,0,.18);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 14px;border-radius:20px;white-space:nowrap;margin-left:24px}
+.t-wrap{overflow:hidden;flex:1}
+.t-run{display:flex;gap:50px;animation:tkr 30s linear infinite;white-space:nowrap}
+.t-run:hover{animation-play-state:paused}
+@keyframes tkr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{font-size:13px;color:rgba(255,255,255,.92)}
+.ti::before{content:'★  ';color:rgba(255,255,255,.5)}
+
+/* LAYOUT */
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.sec{padding:88px 0}
+.sec-alt{background:var(--cream)}
+.shead{text-align:center;margin-bottom:54px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);background:rgba(217,43,43,.08);padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.tag.gold{color:var(--gold);background:rgba(232,160,32,.1)}
+.tag.wh{color:rgba(255,255,255,.85);background:rgba(255,255,255,.1)}
+h2.st{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:800;color:var(--navy);line-height:1.15}
+h2.st span{color:var(--red)}
+h2.st em{color:var(--gold);font-style:normal}
+.ssub{color:var(--gray);font-size:16px;margin-top:12px;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.7}
+.ln{width:48px;height:3px;background:var(--red);border-radius:2px;margin:14px auto 0}
+
+/* ABOUT */
+.about-strip{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.aimg{position:relative;min-height:500px;overflow:hidden}
+.aimg img{width:100%;height:100%;object-fit:cover;display:block}
+.aimg-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,15,30,.65),rgba(7,15,30,.15))}
+.abadge{position:absolute;bottom:28px;left:28px;background:var(--gold);color:#fff;border-radius:12px;padding:16px 22px}
+.abadge strong{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;display:block}
+.abadge span{font-size:12px;opacity:.85}
+.atext{background:var(--navy);color:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.atext h2{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#fff;margin:14px 0}
+.atext p{color:rgba(255,255,255,.72);font-size:15px;line-height:1.8;margin-bottom:14px}
+.afeats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.afeat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start}
+.afi{font-size:21px;flex-shrink:0;margin-top:2px}
+.aft strong{display:block;font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
+.aft span{font-size:11.5px;color:rgba(255,255,255,.5)}
+.acta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--gold);color:#fff;padding:12px 26px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;transition:.2s}
+.acta:hover{background:#c87f10}
+
+/* PROGRAMS */
+.ptabs{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+.ptb{padding:10px 26px;border:2px solid #e5e7eb;background:#fff;color:var(--gray);font-family:'Inter',sans-serif;font-weight:600;font-size:13px;border-radius:30px;cursor:pointer;transition:.2s}
+.ptb.on,.ptb:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tpane{display:none}
+.tpane.on{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);transition:.25s;border:1px solid #f0f0f0;background:#fff}
+.pcard:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.14)}
+.pimg{position:relative;height:200px;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.pcard:hover .pimg img{transform:scale(1.06)}
+.pbadge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px}
+.pbody{padding:22px}
+.pbody h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.pbody p{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:14px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ptag{font-size:11px;font-weight:600;color:var(--navy);background:rgba(11,31,75,.07);padding:3px 9px;border-radius:4px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #f0f0f0}
+.pdate{font-size:11.5px;color:var(--gray)}
+.pbtn{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;border-radius:7px;text-decoration:none;transition:.15s}
+.pbtn:hover{background:var(--navy)}
+
+/* CLUBS */
+.clubs-sec{background:var(--dark);padding:88px 0}
+.clubs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ccard{position:relative;border-radius:16px;overflow:hidden;height:290px;cursor:pointer}
+.ccard img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.ccard:hover img{transform:scale(1.1)}
+.cov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,15,30,.96) 38%,rgba(7,15,30,.2) 100%);transition:.3s}
+.ccard:hover .cov{background:linear-gradient(to top,rgba(11,31,75,.97) 45%,rgba(11,31,75,.35) 100%)}
+.cinfo{position:absolute;bottom:0;left:0;right:0;padding:22px 20px}
+.cicon{font-size:28px;margin-bottom:7px;display:block}
+.cname{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;margin-bottom:4px}
+.cdesc{font-size:12px;color:rgba(255,255,255,.62);line-height:1.55;max-height:0;overflow:hidden;transition:.35s}
+.ccard:hover .cdesc{max-height:80px}
+.cinsta{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11px;font-weight:600;color:var(--gold);text-decoration:none;opacity:0;transform:translateY(6px);transition:.3s}
+.ccard:hover .cinsta{opacity:1;transform:translateY(0)}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,220px);gap:14px}
+.bi{border-radius:16px;overflow:hidden;position:relative}
+.bi img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.bi:hover img{transform:scale(1.05)}
+.bi .cap{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top,rgba(7,15,30,.88),transparent);color:#fff}
+.bi .cap h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:2px}
+.bi .cap p{font-size:11.5px;color:rgba(255,255,255,.7)}
+.b1{grid-column:1/6;grid-row:1/3}.b2{grid-column:6/9;grid-row:1/2}.b3{grid-column:9/13;grid-row:1/2}
+.b4{grid-column:6/9;grid-row:2/3}.b5{grid-column:9/13;grid-row:2/3}
+.b6{grid-column:1/5;grid-row:3/4}.b7{grid-column:5/9;grid-row:3/4}.b8{grid-column:9/13;grid-row:3/4}
+
+/* LEGENDS */
+.lgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.lcard{border-radius:14px;overflow:hidden;position:relative;height:320px;cursor:pointer}
+.lcard img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.lcard:hover img{transform:scale(1.06)}
+.lov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,15,30,.9) 40%,transparent 100%)}
+.linfo{position:absolute;bottom:0;left:0;right:0;padding:18px 14px}
+.linfo h4{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:800;color:#fff;margin-bottom:3px}
+.linfo span{font-size:11px;color:var(--gold)}
+
+/* PLACEMENTS */
+.plbg{background:linear-gradient(135deg,var(--navy) 0%,#0d1b35 100%);padding:88px 0}
+.plgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:42px 0}
+.ps{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:26px 18px;text-align:center;transition:.2s}
+.ps:hover{background:rgba(255,255,255,.1);border-color:rgba(232,160,32,.4);transform:translateY(-4px)}
+.ps .n{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--gold);display:block;margin-bottom:5px}
+.ps .l{font-size:12px;color:rgba(255,255,255,.62);line-height:1.5}
+.plctas{display:flex;gap:14px;justify-content:center;margin-bottom:48px}
+.btnGold{background:var(--gold);color:#fff;padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+.btnGold:hover{background:#c87f10;transform:translateY(-2px)}
+.btnOW{border:2px solid rgba(255,255,255,.35);color:#fff;padding:12px 30px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+.btnOW:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.recs{overflow:hidden;margin-top:40px}
+.rtrack{display:flex;gap:12px;animation:scroll 26s linear infinite}
+.rtrack:hover{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rlogo{background:#fff;border-radius:10px;padding:10px 16px;flex-shrink:0;width:128px;height:62px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.rlogo:hover{transform:scale(1.07)}
+.rlogo img{max-width:100%;max-height:40px;object-fit:contain}
+
+/* CAMPUS FEATURES */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.fcard{border-radius:18px;overflow:hidden;position:relative;height:320px}
+.fcard img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.fcard:hover img{transform:scale(1.08)}
+.fcov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,15,30,.93) 45%,rgba(7,15,30,.15) 100%)}
+.fcbody{position:absolute;bottom:0;left:0;right:0;padding:26px 24px}
+.fcbody .bi2{font-size:34px;display:block;margin-bottom:9px}
+.fcbody h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;margin-bottom:6px}
+.fcbody p{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;max-height:0;overflow:hidden;transition:.4s}
+.fcard:hover .fcbody p{max-height:100px}
+
+/* TESTIMONIALS */
+.tbg{background:var(--cream);padding:88px 0}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.07);position:relative;transition:.2s}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.12)}
+.tcard::before{content:'"';font-size:80px;font-family:'Syne',sans-serif;color:var(--red);opacity:.1;position:absolute;top:10px;left:20px;line-height:1}
+.ttext{font-size:14px;color:#374151;line-height:1.75;margin-bottom:18px;position:relative;z-index:1}
+.tauth{display:flex;align-items:center;gap:12px}
+.tavatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.tauth strong{display:block;font-size:13.5px;font-weight:700;color:var(--navy)}
+.tauth span{font-size:11.5px;color:var(--gray)}
+.tstars{color:var(--gold);font-size:13px;margin-bottom:10px}
+
+/* LOCATION */
+.locgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:500px}
+.locviz{position:relative;overflow:hidden}
+.locviz img{width:100%;height:100%;object-fit:cover;display:block}
+.locviz-ov{position:absolute;inset:0;background:rgba(7,15,30,.42)}
+.locpill{position:absolute;top:24px;left:24px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.locpill strong{display:block;font-size:13px;color:var(--navy);font-weight:700}
+.locpill span{font-size:11.5px;color:var(--gray)}
+.loctext{background:var(--navy);padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.loctext h2{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#fff;margin:14px 0 20px}
+.loclist{list-style:none;display:flex;flex-direction:column;gap:16px}
+.locli{display:flex;align-items:flex-start;gap:14px}
+.locib{width:44px;height:44px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.loclt strong{display:block;font-size:14px;font-weight:700;color:#fff;margin-bottom:2px}
+.loclt span{font-size:12px;color:rgba(255,255,255,.52)}
+
+/* FACULTY */
+.facgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.faccard{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.07);transition:.2s;text-align:center}
+.faccard:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.facimg{height:210px;overflow:hidden}
+.facimg img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.4s}
+.faccard:hover .facimg img{transform:scale(1.05)}
+.facbody{padding:16px}
+.facbody h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.facbody span{font-size:12px;color:var(--gray)}
+.facbody a{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:600;color:var(--navy);border:1.5px solid var(--navy);padding:5px 13px;border-radius:20px;text-decoration:none;transition:.15s}
+.facbody a:hover{background:var(--navy);color:#fff}
+
+/* ENQUIRY */
+.enqbg{background:linear-gradient(135deg,var(--navy) 0%,#0d1b35 100%);padding:88px 0}
+.enqgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.enqleft h2{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px}
+.enqleft p{color:rgba(255,255,255,.7);font-size:16px;line-height:1.75}
+.eclist{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.eci{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.8);font-size:14px}
+.ecib{width:40px;height:40px;background:rgba(232,160,32,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.enqform{background:#fff;border-radius:20px;padding:42px;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.enqform h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:24px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;color:#1a202c;background:#f9fafb;outline:none;transition:.15s}
+.fg input:focus,.fg select:focus{border-color:var(--navy);background:#fff}
+.subBtn{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+.subBtn:hover{background:var(--navy)}
+
+/* FOOTER */
+footer{background:#04090F;padding:64px 0 24px;color:rgba(255,255,255,.65)}
+.ftgrid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.ftlogo img{height:48px;filter:brightness(10);margin-bottom:14px;object-fit:contain}
+.ftbrand p{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.5);max-width:270px}
+.ftcs{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.ftci{display:flex;gap:10px;font-size:12.5px;color:rgba(255,255,255,.52)}
+.ftci-i{color:var(--gold);font-size:15px}
+.ftcol h5{color:#fff;font-size:14px;font-weight:700;margin-bottom:18px;position:relative;padding-bottom:10px}
+.ftcol h5::after{content:'';position:absolute;bottom:0;left:0;width:28px;height:2px;background:var(--red)}
+.ftcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ftcol ul li a{color:rgba(255,255,255,.52);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:5px;transition:.15s}
+.ftcol ul li a::before{content:'›';color:var(--red);font-size:15px}
+.ftcol ul li a:hover{color:var(--gold);padding-left:4px}
+.ftbot{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px}
+.socs{display:flex;gap:8px}
+.socb{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;font-weight:700;transition:.15s}
+.socb:hover{background:var(--red);color:#fff}
+
+#btt{position:fixed;bottom:24px;right:24px;background:var(--red);color:#fff;width:44px;height:44px;border-radius:50%;border:none;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+#btt.show{opacity:1;pointer-events:all}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.bento{grid-template-rows:repeat(3,180px)}.clubs-grid{grid-template-columns:repeat(2,1fr)}.lgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .nav-links{display:none}.burger{display:flex}
+  .hero-stats{grid-template-columns:repeat(2,1fr);bottom:16px}
+  .about-strip,.locgrid{grid-template-columns:1fr}
+  .enqgrid{grid-template-columns:1fr}
+  .ftgrid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .facgrid{grid-template-columns:repeat(2,1fr)}
+  .tpane.on{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:1fr}
+  .plgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .bento{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .b1,.b2,.b3,.b4,.b5,.b6,.b7,.b8{grid-column:span 1;grid-row:span 1;height:200px}
+  .clubs-grid{grid-template-columns:1fr 1fr}
+  .lgrid{grid-template-columns:repeat(2,1fr)}
+  .fgrid,.tpane.on{grid-template-columns:1fr}
+  .ftgrid{grid-template-columns:1fr}
+  .atext{padding:36px 24px}.loctext{padding:36px 24px}
+  .frow{grid-template-columns:1fr}
+  .enqform{padding:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div>
+      <a href="#">📢 Anugoonj 2026</a> | <a href="#">BBA</a> · <a href="#">BCA</a> · <a href="#">BAJMC</a> · <a href="#">B.Com</a> · <a href="#">BA LLB</a> | <a href="#">AKTU B.Tech</a> | <a href="#">MBA</a>
+    </div>
+    <div style="display:flex;gap:16px">
+      <a href="#">Alumni</a><a href="#">Scholarship</a><a href="#">Careers</a><a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-wrap">
+    <a href="#"><img src="https://www.kccitm.edu.in/images/kcc-logo-new.webp" alt="KCC" style="height:54px" onerror="this.outerHTML='<span style=font-family:Syne,sans-serif;font-size:22px;font-weight:800;color:#0B1F4B>KCC ITM</span>'"></a>
+    <div class="burger" id="brgr"><span></span><span></span><span></span></div>
+    <ul class="nav-links" id="nmenu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About ▾</a><div class="drop"><a href="#">KCC Institutes</a><a href="#">Vision & Mission</a><a href="#">Chairman's Message</a><a href="#">Governing Council</a><a href="#">Accreditations</a><a href="#">KCC Group</a></div></li>
+      <li><a href="#">Academics ▾</a><div class="drop"><a href="#">Departments</a><a href="#">Faculty</a><a href="#">Academic Calendar</a><a href="#">Examination</a><a href="#">Centre of Excellence</a></div></li>
+      <li><a href="#">Admissions ▾</a><div class="drop"><a href="#">Admission Process</a><a href="#">Eligibility</a><a href="#">Talk to Counselor</a><a href="#">Download Brochure</a><a href="#">Fee Structure</a></div></li>
+      <li><a href="#">Programs ▾</a><div class="drop"><a href="#">B.Tech (AKTU)</a><a href="#">BBA / BCA / BAJMC</a><a href="#">B.Com (Hons.)</a><a href="#">BA LLB / BBA LLB</a><a href="#">M.Tech</a><a href="#">MBA Plus</a></div></li>
+      <li><a href="#">Infrastructure ▾</a><div class="drop"><a href="#">Academic Block</a><a href="#">Library</a><a href="#">Sports Complex</a><a href="#">Hostel</a><a href="#">Activity Clubs</a></div></li>
+      <li><a href="#">Placements ▾</a><div class="drop"><a href="#">Placement Cell</a><a href="#">Recruiters</a><a href="#">Placement Record</a><a href="#">Internship</a></div></li>
+      <li><a href="#">Life@KCC</a></li>
+      <li><a href="https://admissions.kccitm.edu.in/" class="nav-cta">Apply Now →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slide active" style="background-image:url('https://www.kccitm.edu.in/images/cr-1a.webp')"></div>
+  <div class="slide" style="background-image:url('https://www.kccitm.edu.in/images/industry-exposure-1.webp')"></div>
+  <div class="slide" style="background-image:url('https://www.kccitm.edu.in/images/culture-diversity-1.webp')"></div>
+  <div class="slide" style="background-image:url('https://www.kccitm.edu.in/images/enterp-1.webp')"></div>
+  <div class="hovl"></div>
+  <div class="hcontent">
+    <div class="hpill"><span>Admissions Open</span> 2025–26 · AKTU · IPU · AICTE Approved</div>
+    <h1>Where <em>Tomorrow</em><br>Starts Today</h1>
+    <p>A 40-acre campus in the heart of Knowledge Park, Greater Noida — shaping leaders since 1951.</p>
+    <div class="hbtns">
+      <a href="https://admissions.kccitm.edu.in/" class="btnR">Apply Now — 2025–26</a>
+      <a href="#programs" class="btnG">Explore Programs</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="n">40 Acres</div><div class="l">Lush Green Campus</div></div>
+    <div class="hstat"><div class="n">31 LPA</div><div class="l">Highest Package Offered</div></div>
+    <div class="hstat"><div class="n">250+</div><div class="l">Recruiting Companies</div></div>
+    <div class="hstat"><div class="n">7th Best</div><div class="l">Engineering College India Today</div></div>
+  </div>
+  <div class="sdots">
+    <div class="sd active" onclick="goS(0)"></div>
+    <div class="sd" onclick="goS(1)"></div>
+    <div class="sd" onclick="goS(2)"></div>
+    <div class="sd" onclick="goS(3)"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="t-inner">
+    <div class="t-label">📣 News</div>
+    <div class="t-wrap">
+      <div class="t-run">
+        <span class="ti">Anugoonj 2026 — Annual Fest Registration Now Open</span>
+        <span class="ti">AKTU B.Tech 492 Seats — Admissions Open 2025–26</span>
+        <span class="ti">KCC Ranked 7th Best Engineering College — India Today</span>
+        <span class="ti">Highest International Package 31 LPA — New Record</span>
+        <span class="ti">12,000+ Students Benefitted from KCC Scholarships</span>
+        <span class="ti">IP University 274 — BBA · BCA · BAJMC · B.Com Seats Available</span>
+        <span class="ti">Anugoonj 2026 — Annual Fest Registration Now Open</span>
+        <span class="ti">AKTU B.Tech 492 Seats — Admissions Open 2025–26</span>
+        <span class="ti">KCC Ranked 7th Best Engineering College — India Today</span>
+        <span class="ti">Highest International Package 31 LPA — New Record</span>
+        <span class="ti">12,000+ Students Benefitted from KCC Scholarships</span>
+        <span class="ti">IP University 274 — BBA · BCA · BAJMC · B.Com Seats Available</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-strip">
+  <div class="aimg">
+    <img src="https://www.kccitm.edu.in/images/location-way.webp" alt="KCC Campus" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80'">
+    <div class="aimg-ov"></div>
+    <div class="abadge"><strong>1951</strong><span>Est. — 74 Years of Excellence</span></div>
+  </div>
+  <div class="atext">
+    <div class="tag gold">About KCC ITM</div>
+    <h2>Premier Institution in the Heart of Delhi NCR</h2>
+    <p>KCC Institute of Technology and Management is spread across 40 lush green acres in Knowledge Park III, Greater Noida — affiliated to AKTU & approved by AICTE.</p>
+    <p>Ranked <strong style="color:var(--gold)">7th Best Engineering College</strong> in India by India Today, <strong style="color:var(--gold)">1st by CSR</strong>, rated <strong style="color:var(--gold)">AA+ by Career360</strong>, and 2nd best in North India for faculty.</p>
+    <div class="afeats">
+      <div class="afeat"><span class="afi">🏛️</span><div class="aft"><strong>40-Acre Campus</strong><span>Lush green, eco-friendly</span></div></div>
+      <div class="afeat"><span class="afi">🎓</span><div class="aft"><strong>NAAC Accredited</strong><span>AICTE, AKTU, IPU</span></div></div>
+      <div class="afeat"><span class="afi">💼</span><div class="aft"><strong>Top Placements</strong><span>250+ Recruiting Companies</span></div></div>
+      <div class="afeat"><span class="afi">🔬</span><div class="aft"><strong>Advanced Labs</strong><span>IoT, AI/ML, Data Science</span></div></div>
+      <div class="afeat"><span class="afi">🏨</span><div class="aft"><strong>10-Story Hostel</strong><span>Luxury Boys Hostel on-campus</span></div></div>
+      <div class="afeat"><span class="afi">🚇</span><div class="aft"><strong>2 Min Metro</strong><span>Knowledge Park II Station</span></div></div>
+    </div>
+    <a href="#" class="acta">Discover KCC →</a>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="sec" id="programs">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag">Study With Us</div>
+      <h2 class="st">Explore Our <span>Programs</span></h2>
+      <p class="ssub">From engineering to law to management — innovation-first programs built for career success.</p>
+      <div class="ln"></div>
+    </div>
+    <div class="ptabs">
+      <button class="ptb on" onclick="sP(event,'ug')">Undergraduate</button>
+      <button class="ptb" onclick="sP(event,'pg')">Postgraduate</button>
+    </div>
+    <div class="tpane on" id="prog-ug">
+      <div class="pcard">
+        <div class="pimg"><img src="https://www.kccitm.edu.in/images/ug-program-img1.webp" alt="B.Tech" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80'"><div class="pbadge">AKTU Affiliated</div></div>
+        <div class="pbody"><h3>B.Tech Programs</h3><p>AICTE approved 4-year engineering degrees with industry-integrated curriculum.</p>
+        <div class="ptags"><span class="ptag">CSE</span><span class="ptag">AI/ML</span><span class="ptag">Data Science</span><span class="ptag">IoT</span><span class="ptag">Mechanical</span><span class="ptag">Civil</span><span class="ptag">ECE</span></div>
+        <div class="pfoot"><span class="pdate">📅 Seats Filling Fast</span><a href="#" class="pbtn">Explore →</a></div></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://www.kccitm.edu.in/images/ug-program-img2.webp" alt="ILHE" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80'"><div class="pbadge">IPU Affiliated</div></div>
+        <div class="pbody"><h3>BBA · BCA · BAJMC · B.Com</h3><p>Business, technology, journalism and law programs under IP University.</p>
+        <div class="ptags"><span class="ptag">BBA</span><span class="ptag">BCA</span><span class="ptag">BAJMC</span><span class="ptag">B.Com (H)</span><span class="ptag">BA LLB</span><span class="ptag">BBA LLB</span></div>
+        <div class="pfoot"><span class="pdate">📅 Seats Filling Fast</span><a href="#" class="pbtn">Explore →</a></div></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://www.kccitm.edu.in/images/industry-exposure-2.webp" alt="Tech" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'"><div class="pbadge">Specialised Tech</div></div>
+        <div class="pbody"><h3>Emerging Tech Tracks</h3><p>Future-focused specialisations in Cloud, Cyber Security, Blockchain & Digital Transformation.</p>
+        <div class="ptags"><span class="ptag">Cloud</span><span class="ptag">Cyber Security</span><span class="ptag">Machine Learning</span><span class="ptag">Blockchain</span></div>
+        <div class="pfoot"><span class="pdate">📅 New Batch 2025</span><a href="#" class="pbtn">Explore →</a></div></div>
+      </div>
+    </div>
+    <div class="tpane" id="prog-pg">
+      <div class="pcard">
+        <div class="pimg"><img src="https://www.kccitm.edu.in/images/pg-program-img1.webp" alt="MBA" onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80'"><div class="pbadge">MBA Plus</div></div>
+        <div class="pbody"><h3>MBA Plus</h3><p>Industry-integrated 2-year MBA designed with top corporates for immediate employability.</p>
+        <div class="ptags"><span class="ptag">MBA Plus</span><span class="ptag">Industry Track</span><span class="ptag">Leadership</span></div>
+        <div class="pfoot"><span class="pdate">📅 Admissions Open</span><a href="#" class="pbtn">Explore →</a></div></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://www.kccitm.edu.in/images/pg-program-img2.webp" alt="MTech" onerror="this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=600&q=80'"><div class="pbadge">M.Tech</div></div>
+        <div class="pbody"><h3>M.Tech Programs</h3><p>Advanced post-graduate engineering with research focus and industry mentors.</p>
+        <div class="ptags"><span class="ptag">M.Tech CSE</span><span class="ptag">M.Tech ECE</span><span class="ptag">M.Tech Mech.</span></div>
+        <div class="pfoot"><span class="pdate">📅 Admissions Open</span><a href="#" class="pbtn">Explore →</a></div></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://www.kccitm.edu.in/images/eclectic-stack-1.webp" alt="Research" onerror="this.src='https://images.unsplash.com/photo-1532094349884-543559a8f5d8?w=600&q=80'"><div class="pbadge">Research</div></div>
+        <div class="pbody"><h3>Centre of Excellence</h3><p>State-of-the-art research centres in AI, Data Science, IoT and Robotics.</p>
+        <div class="ptags"><span class="ptag">AI Research</span><span class="ptag">IoT Lab</span><span class="ptag">Robotics</span></div>
+        <div class="pfoot"><span class="pdate">📅 Explore</span><a href="#" class="pbtn">Explore →</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS FEATURES -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag">Campus Facilities</div>
+      <h2 class="st">Everything You Need to <span>Thrive</span></h2>
+      <p class="ssub">A 40-acre world-class campus designed for academic excellence and holistic growth.</p>
+      <div class="ln"></div>
+    </div>
+    <div class="fgrid">
+      <div class="fcard">
+        <img src="https://www.kccitm.edu.in/images/eclectic-stack-2.webp" alt="Library" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80'">
+        <div class="fcov"></div><div class="fcbody"><span class="bi2">📚</span><h3>Digital Library</h3><p>24×7 digital library with internet-connected computers, thousands of volumes and rich e-resources.</p></div>
+      </div>
+      <div class="fcard">
+        <img src="https://www.kccitm.edu.in/images/cr-2.webp" alt="Auditorium" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80'">
+        <div class="fcov"></div><div class="fcbody"><span class="bi2">🎭</span><h3>Grand Auditorium</h3><p>Fully air-conditioned 400+ seat auditorium for guest lectures, cultural events and annual fests.</p></div>
+      </div>
+      <div class="fcard">
+        <img src="https://www.kccitm.edu.in/images/eclectic-stack-3.webp" alt="Sports" onerror="this.src='https://images.unsplash.com/photo-1565117131-d5d7f9253699?w=700&q=80'">
+        <div class="fcov"></div><div class="fcbody"><span class="bi2">⚽</span><h3>Sports Complex</h3><p>Cricket ground, basketball, badminton, gymnasium, yoga centre and modern sports facilities.</p></div>
+      </div>
+      <div class="fcard">
+        <img src="https://www.kccitm.edu.in/images/eclectic-stack-4.webp" alt="Labs" onerror="this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=700&q=80'">
+        <div class="fcov"></div><div class="fcbody"><span class="bi2">🔬</span><h3>Advanced Laboratories</h3><p>AI/ML, IoT, Robotics, Data Science, Electronics labs with the latest industry equipment.</p></div>
+      </div>
+      <div class="fcard">
+        <img src="https://www.kccitm.edu.in/images/cr-3.webp" alt="Hostel" onerror="this.src='https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=700&q=80'">
+        <div class="fcov"></div><div class="fcbody"><span class="bi2">🏨</span><h3>Luxury 10-Story Hostel</h3><p>State-of-the-art Boys Hostel with 24×7 security, Wi-Fi, canteen, gym and modern amenities.</p></div>
+      </div>
+      <div class="fcard">
+        <img src="https://www.kccitm.edu.in/images/social-impact-1.webp" alt="Green Campus" onerror="this.src='https://images.unsplash.com/photo-1557804506-669a67965ba0?w=700&q=80'">
+        <div class="fcov"></div><div class="fcbody"><span class="bi2">🌿</span><h3>Eco-Friendly Campus</h3><p>Lush green lawns, flowerbeds, cafeteria — a smoke-free, eco-conscious campus environment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT CLUBS -->
+<section class="clubs-sec">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag wh">Student Life</div>
+      <h2 class="st" style="color:#fff">Student-Led <em>Clubs</em> & <span style="color:var(--gold)">Societies</span></h2>
+      <p class="ssub" style="color:rgba(255,255,255,.6)">8 vibrant student clubs — discover your passion, lead teams and unleash your talent on KCC's stage.</p>
+      <div class="ln" style="background:var(--gold)"></div>
+    </div>
+    <div class="clubs-grid">
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-1.webp" alt="Art Attack" onerror="this.src='https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">🎨</span><div class="cname">Art Attack</div><div class="cdesc">Express yourself through painting, sketching, digital art and craft. KCC's premier fine arts society celebrates creativity in every form.</div><a href="https://www.instagram.com/kcc.artattack/" class="cinsta" target="_blank">📸 @kcc.artattack</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-2.webp" alt="Glitz" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">✨</span><div class="cname">Glitz — Fashion Society</div><div class="cdesc">From runway walks to costume design — Glitz is where style meets bold self-expression at KCC.</div><a href="https://www.instagram.com/kcc.glitz/" class="cinsta" target="_blank">📸 @kcc.glitz</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-3.webp" alt="Sports Villa" onerror="this.src='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">⚽</span><div class="cname">Sports Villa</div><div class="cdesc">Cricket, football, badminton, basketball — Sports Villa fosters athletic excellence and team spirit at KCC.</div><a href="https://www.instagram.com/kcc.sportsvilla/" class="cinsta" target="_blank">📸 @kcc.sportsvilla</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-4.webp" alt="Thespian" onerror="this.src='https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">🎭</span><div class="cname">Thespian — Drama</div><div class="cdesc">Stage plays, street theatre, mono-acts — Thespian is where your storytelling takes the spotlight.</div><a href="https://www.instagram.com/kcc.thespian/" class="cinsta" target="_blank">📸 @kcc.thespian</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-5.webp" alt="Melomania" onerror="this.src='https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">🎵</span><div class="cname">Melomania — Music</div><div class="cdesc">Singers, instrumentalists, composers — Melomania is the heartbeat of KCC's music scene.</div><a href="https://www.instagram.com/kcc.melomania/" class="cinsta" target="_blank">📸 @kcc.melomania</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-6.webp" alt="Sway Dance" onerror="this.src='https://images.unsplash.com/photo-1547153760-18fc86324498?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">💃</span><div class="cname">Sway — Dance Society</div><div class="cdesc">Bollywood, contemporary, hip-hop and folk — Sway brings every dance style to life on KCC's stage.</div><a href="https://www.instagram.com/kcc.sway/" class="cinsta" target="_blank">📸 @kcc.sway</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-7.webp" alt="Bibliophile" onerror="this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">📖</span><div class="cname">Bibliophile — Literary</div><div class="cdesc">Book reviews, debates, creative writing workshops and quizzes — a sanctuary for readers and thinkers.</div><a href="https://www.instagram.com/kcc.bibliophile/" class="cinsta" target="_blank">📸 @kcc.bibliophile</a></div>
+      </div>
+      <div class="ccard">
+        <img src="https://www.kccitm.edu.in/images/ins-8.webp" alt="Shutterbug" onerror="this.src='https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=500&q=80'">
+        <div class="cov"></div><div class="cinfo"><span class="cicon">📷</span><div class="cname">Shutterbug — Photography</div><div class="cdesc">Photography walks, editing workshops, exhibitions — Shutterbug captures the soul of KCC campus life.</div><a href="https://www.instagram.com/kcc.shutterburg/" class="cinsta" target="_blank">📸 @kcc.shutterburg</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS LIFE BENTO -->
+<section class="sec">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag">Campus Life</div>
+      <h2 class="st">Life at <span>KCC</span></h2>
+      <p class="ssub">Culture, sports, industry exposure and social impact — all under one 40-acre roof.</p>
+      <div class="ln"></div>
+    </div>
+    <div class="bento">
+      <div class="bi b1"><img src="https://www.kccitm.edu.in/images/cr-1a.webp" alt="Campus" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80'"><div class="cap"><h4>Vibrant Campus Life</h4><p>Events, learning & friendships</p></div></div>
+      <div class="bi b2"><img src="https://www.kccitm.edu.in/images/social-impact-2.webp" alt="Social" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80'"><div class="cap"><h4>Social Impact</h4><p>Making a difference</p></div></div>
+      <div class="bi b3"><img src="https://www.kccitm.edu.in/images/industry-exposure-2.webp" alt="Industry" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80'"><div class="cap"><h4>Industry Exposure</h4><p>Real-world readiness</p></div></div>
+      <div class="bi b4"><img src="https://www.kccitm.edu.in/images/culture-diversity-2.webp" alt="Culture" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80'"><div class="cap"><h4>Cultural Diversity</h4><p>Many voices, one KCC</p></div></div>
+      <div class="bi b5"><img src="https://www.kccitm.edu.in/images/enterp-2.webp" alt="Entrepreneurship" onerror="this.src='https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80'"><div class="cap"><h4>Entrepreneurship Cell</h4><p>Build your startup</p></div></div>
+      <div class="bi b6"><img src="https://www.kccitm.edu.in/images/eclectic-stack-1.webp" alt="Tech" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'"><div class="cap"><h4>Tech & Innovation</h4><p>Cutting-edge labs</p></div></div>
+      <div class="bi b7"><img src="https://www.kccitm.edu.in/images/cr-4.webp" alt="Events" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80'"><div class="cap"><h4>Fests & Events</h4><p>Fuel · Anugoonj & more</p></div></div>
+      <div class="bi b8"><img src="https://www.kccitm.edu.in/images/social-impact-4.webp" alt="Sports" onerror="this.src='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80'"><div class="cap"><h4>Sports & Wellness</h4><p>Play hard, grow strong</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGENDS -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag">Icons & Inspiration</div>
+      <h2 class="st">Legends Walk the <span>KCC Halls</span></h2>
+      <p class="ssub">Luminaries who have walked our campus and inspired thousands of students.</p>
+      <div class="ln"></div>
+    </div>
+    <div class="lgrid">
+      <div class="lcard"><img src="https://www.kccitm.edu.in/images/ajai_chowdhry.webp" alt="Ajai Chaudhary" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80'"><div class="lov"></div><div class="linfo"><h4>Shri Ajai Chaudhary</h4><span>Founder, HCL</span></div></div>
+      <div class="lcard"><img src="https://www.kccitm.edu.in/images/smt-maneka-gandhi.webp" alt="Maneka Gandhi" onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=400&q=80'"><div class="lov"></div><div class="linfo"><h4>Smt. Maneka Gandhi</h4><span>Chairperson, People for Animals</span></div></div>
+      <div class="lcard"><img src="https://www.kccitm.edu.in/images/legend-4.webp" alt="Smriti Irani" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80'"><div class="lov"></div><div class="linfo"><h4>Smt. Smriti Irani</h4><span>Former Union Minister, GOI</span></div></div>
+      <div class="lcard"><img src="https://www.kccitm.edu.in/images/legend-1b.webp" alt="Ankur Warikoo" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'"><div class="lov"></div><div class="linfo"><h4>Ankur Warikoo</h4><span>Entrepreneur & Content Creator</span></div></div>
+      <div class="lcard"><img src="https://www.kccitm.edu.in/images/shri-sumit-awasthi.webp" alt="Sumit Awasthi" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'"><div class="lov"></div><div class="linfo"><h4>Shri Sumit Awasthi</h4><span>Senior Media Professional</span></div></div>
+      <div class="lcard"><img src="https://www.kccitm.edu.in/images/justice-gs-sistani.webp" alt="Justice Sistani" onerror="this.src='https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=400&q=80'"><div class="lov"></div><div class="linfo"><h4>Justice G.S. Sistani (Retd.)</h4><span>Delhi High Court</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section class="plbg">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag gold">Placement Excellence</div>
+      <h2 class="st" style="color:#fff">Producing <em>Skilled</em> <span style="color:var(--gold)">Professionals</span></h2>
+      <p class="ssub" style="color:rgba(255,255,255,.6)">250+ companies, 31 LPA international package — year after year KCC delivers career-ready graduates.</p>
+      <div class="ln" style="background:var(--gold)"></div>
+    </div>
+    <div class="plgrid">
+      <div class="ps"><span class="n">12k+</span><div class="l">Scholarship Recipients</div></div>
+      <div class="ps"><span class="n">250+</span><div class="l">Companies Recruited</div></div>
+      <div class="ps"><span class="n">14.2 LPA</span><div class="l">Highest National Package</div></div>
+      <div class="ps"><span class="n">31 LPA</span><div class="l">Highest International Package</div></div>
+      <div class="ps"><span class="n">20 LPA+</span><div class="l">Offered by 2+ Companies</div></div>
+      <div class="ps"><span class="n">10 LPA+</span><div class="l">Offered by 8+ Companies</div></div>
+      <div class="ps"><span class="n">7 LPA+</span><div class="l">Offered by 25+ Companies</div></div>
+      <div class="ps"><span class="n">5 LPA+</span><div class="l">Offered by 50+ Companies</div></div>
+    </div>
+    <div class="plctas">
+      <a href="https://admissions.kccitm.edu.in/" class="btnGold">Apply Now →</a>
+      <a href="#" class="btnOW">View Placement Records</a>
+    </div>
+    <div class="recs">
+      <div class="rtrack">
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-1.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Amazon</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-2.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Wipro</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-3.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>TVS</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-4.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Aditya Birla</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-5.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Vedanta</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-6.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>FCS Software</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-7.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Anand Rathi</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-8.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Extramarks</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-9.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-10.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-11.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-12.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <!-- duplicate -->
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-1.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Amazon</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-2.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Wipro</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-3.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>TVS</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-4.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Aditya Birla</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-5.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Vedanta</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-6.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>FCS Software</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-7.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Anand Rathi</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-8.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Extramarks</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-9.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-10.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-11.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+        <div class="rlogo"><img src="https://www.kccitm.edu.in/images/place-recruiter-12.webp" alt="R" onerror="this.parentElement.innerHTML='<b style=font-size:11px;color:#374151>Company</b>'"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="tbg">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag">Student Voices</div>
+      <h2 class="st">What Our <span>Students Say</span></h2>
+      <p class="ssub">Real stories from KCC alumni making waves in their industries.</p>
+      <div class="ln"></div>
+    </div>
+    <div class="tgrid">
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="ttext">KCC gave me far more than a degree — the clubs, industry visits, placement training. I walked into my first job at Wipro completely prepared. The faculty mentors were always available and incredibly supportive.</p>
+        <div class="tauth"><img src="https://www.kccitm.edu.in/images/career-impact-1.webp" alt="S" class="tavatar" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80'"><div><strong>Rahul Sharma</strong><span>B.Tech CSE · Placed at Wipro, 8 LPA</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="ttext">Being part of Sway Dance Club and then leading it as President was life-changing. KCC encouraged me to balance academics with passion — something very few colleges truly do.</p>
+        <div class="tauth"><img src="https://www.kccitm.edu.in/images/career-impact-2.webp" alt="S" class="tavatar" onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=100&q=80'"><div><strong>Priya Mehra</strong><span>BBA, KCC ILHE · Entrepreneur</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="ttext">The AI/ML lab and Centre of Excellence gave me hands-on experience that helped me land a research internship at a top MNC. KCC doesn't just teach — it prepares you for the real world entirely.</p>
+        <div class="tauth"><img src="https://www.kccitm.edu.in/images/career-impact-3.webp" alt="S" class="tavatar" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&q=80'"><div><strong>Aman Verma</strong><span>B.Tech AI/ML · Research Intern, MNC</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div class="locgrid">
+  <div class="locviz">
+    <img src="https://www.kccitm.edu.in/images/location-way.webp" alt="KCC Location" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80'">
+    <div class="locviz-ov"></div>
+    <div class="locpill"><strong>KCC Institute of Technology & Management</strong><span>Knowledge Park III, Greater Noida — 201306</span></div>
+  </div>
+  <div class="loctext">
+    <div class="tag gold">Strategic Location</div>
+    <h2>Location &<br>Advantage</h2>
+    <ul class="loclist">
+      <li class="locli"><div class="locib">🚇</div><div class="loclt"><strong>2-Minute Walk to Metro</strong><span>Knowledge Park II Aqua Line Metro Station</span></div></li>
+      <li class="locli"><div class="locib">🏢</div><div class="loclt"><strong>Surrounded by MNCs</strong><span>Immediate corporate exposure for students</span></div></li>
+      <li class="locli"><div class="locib">🛣️</div><div class="loclt"><strong>2 Min from Expressway</strong><span>Noida–Greater Noida Expressway access</span></div></li>
+      <li class="locli"><div class="locib">✈️</div><div class="loclt"><strong>30 Min to Jewar Airport</strong><span>Upcoming International Airport nearby</span></div></li>
+      <li class="locli"><div class="locib">📍</div><div class="loclt"><strong>Knowledge Park Hub</strong><span>1400-acre educational powerhouse of Delhi NCR</span></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- FACULTY -->
+<section class="sec">
+  <div class="wrap">
+    <div class="shead">
+      <div class="tag">Our Educators</div>
+      <h2 class="st">Meet the <span>Faculty</span></h2>
+      <p class="ssub">500+ experienced mentors across all departments — real-time guidance for your success.</p>
+      <div class="ln"></div>
+    </div>
+    <div class="facgrid">
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Payal-Teotia.webp" alt="Payal Teotia" onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=400&q=80'"></div><div class="facbody"><h4>Ms. Payal Teotia</h4><span>Assistant Professor</span><br><a href="https://www.linkedin.com/in/payal-teotia-42b92b133/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Indraneel-Mandal.webp" alt="Indraneel Mandal" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80'"></div><div class="facbody"><h4>Dr. Indraneel Mandal</h4><span>Assistant Professor</span><br><a href="https://www.linkedin.com/in/indraneel-mandal-5752b69/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Akanksha-Singh.webp" alt="Akanksha Singh" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80'"></div><div class="facbody"><h4>Dr. Akanksha Singh</h4><span>Assistant Professor</span><br><a href="https://www.linkedin.com/in/dr-akanksha-singh-5a4214186/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Abhilasha-Sisodia.webp" alt="Abhilasha Sisodia" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80'"></div><div class="facbody"><h4>Dr. Abhilasha Sisodia</h4><span>Associate Professor</span><br><a href="https://www.linkedin.com/in/dr-abhilasha-sisodia-2445b71a3/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Divya-Rana.webp" alt="Divya Rana" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80'"></div><div class="facbody"><h4>Dr. Divya Rana</h4><span>Management Dept.</span><br><a href="https://www.linkedin.com/in/prof-dr-divya-rana-20558518/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Balak-Ram.webp" alt="Balak Ram" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'"></div><div class="facbody"><h4>Mr. Balak Ram</h4><span>Assistant Professor</span><br><a href="https://www.linkedin.com/in/balak-ram-45a7b6251/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard"><div class="facimg"><img src="https://www.kccitm.edu.in/images/Nishit-Ranjan-Chaki.webp" alt="Nishit Chaki" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80'"></div><div class="facbody"><h4>Mr. Nishit Ranjan Chaki</h4><span>Faculty</span><br><a href="https://www.linkedin.com/in/nishit-ranjan-chaki-95a51221a/" target="_blank">LinkedIn ↗</a></div></div>
+      <div class="faccard" style="background:var(--navy);display:flex;align-items:center;justify-content:center"><div class="facbody" style="padding:40px 20px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--gold)">500+</div><div style="font-size:15px;font-weight:700;color:#fff;margin:8px 0 5px">Expert Mentors</div><div style="font-size:12px;color:rgba(255,255,255,.5)">Across all departments</div><a href="#" style="display:inline-block;margin-top:16px;font-size:12px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:7px 16px;border-radius:20px;text-decoration:none">View All →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enqbg">
+  <div class="wrap">
+    <div class="enqgrid">
+      <div class="enqleft">
+        <div class="tag gold">Admissions 2025–26</div>
+        <h2>Start Your<br>KCC Journey<br>Today</h2>
+        <p>Join thousands of students who chose KCC ITM to launch their careers. Fill the form and our counsellor calls back within 24 hours.</p>
+        <div class="eclist">
+          <div class="eci"><div class="ecib">📞</div><span>+91 92100 65555</span></div>
+          <div class="eci"><div class="ecib">✉️</div><span>admissions@kccitm.edu.in</span></div>
+          <div class="eci"><div class="ecib">📍</div><span>2B-2C, Knowledge Park-III, Greater Noida — 201306</span></div>
+        </div>
+      </div>
+      <div class="enqform">
+        <h3>Get a Free Callback</h3>
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="First name"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXXXXXXX"></div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@email.com"></div>
+        </div>
+        <div class="fg">
+          <label>Course of Interest</label>
+          <select>
+            <option value="">— Select a Course —</option>
+            <option>BBA</option><option>BCA</option><option>B.Com (Hons.)</option><option>BAJMC</option>
+            <option>BA LLB (H)</option><option>BBA LLB (H)</option>
+            <option>B.Tech Civil Engineering</option><option>B.Tech Electrical Engineering</option>
+            <option>B.Tech Mechanical Engineering</option><option>B.Tech IT</option>
+            <option>B.Tech ECE</option><option>B.Tech CSE</option>
+            <option>CSE — IoT</option><option>CSE — AI/ML</option><option>CSE — Data Science</option>
+            <option>M.Tech Mechanical</option><option>M.Tech ECE</option><option>M.Tech CSE</option><option>MBA Plus</option>
+          </select>
+        </div>
+        <button class="subBtn" onclick="alert('Thank you! Our admissions team will contact you within 24 hours.')">Submit Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ftgrid">
+      <div>
+        <div class="ftlogo"><img src="https://www.kccitm.edu.in/images/kcc-logo-new.webp" alt="KCC" onerror="this.outerHTML='<div style=font-family:Syne,sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:14px>KCC ITM</div>'"></div>
+        <p class="ftbrand">A premier institution on a 40-acre campus in Knowledge Park III, Greater Noida. Affiliated to AKTU & IP University — ranked 7th best engineering college in India by India Today.</p>
+        <div class="ftcs">
+          <div class="ftci"><span class="ftci-i">📍</span><span>Knowledge Park-III, Greater Noida UP 201306</span></div>
+          <div class="ftci"><span class="ftci-i">📞</span><span>+91 92100 65555</span></div>
+          <div class="ftci"><span class="ftci-i">✉️</span><span>admissions@kccitm.edu.in</span></div>
+        </div>
+      </div>
+      <div class="ftcol"><h5>Quick Links</h5><ul><li><a href="#">About KCC</a></li><li><a href="#">Academics</a></li><li><a href="#">Faculty</a></li><li><a href="#">Academic Calendar</a></li><li><a href="#">Examination</a></li><li><a href="#">Anti-Ragging Policy</a></li></ul></div>
+      <div class="ftcol"><h5>Programs</h5><ul><li><a href="#">B.Tech</a></li><li><a href="#">BBA / BCA</a></li><li><a href="#">BAJMC</a></li><li><a href="#">B.Com (Hons.)</a></li><li><a href="#">BA LLB / BBA LLB</a></li><li><a href="#">M.Tech</a></li><li><a href="#">MBA Plus</a></li></ul></div>
+      <div class="ftcol"><h5>Student Life</h5><ul><li><a href="#">Student Clubs</a></li><li><a href="#">Sports Complex</a></li><li><a href="#">Hostel</a></li><li><a href="#">Events & Fests</a></li><li><a href="#">Image Gallery</a></li><li><a href="#">Placements</a></li><li><a href="#">Scholarships</a></li></ul></div>
+    </div>
+    <div class="ftbot">
+      <p>© 2025 KCC Institute of Technology & Management. All Rights Reserved.</p>
+      <div class="socs">
+        <a class="socb" href="#">f</a>
+        <a class="socb" href="#">𝕏</a>
+        <a class="socb" href="#">IG</a>
+        <a class="socb" href="#">▶</a>
+        <a class="socb" href="#">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+let cur=0;
+const sls=document.querySelectorAll('.slide');
+const dts=document.querySelectorAll('.sd');
+function goS(n){sls[cur].classList.remove('active');dts[cur].classList.remove('active');cur=(n+sls.length)%sls.length;sls[cur].classList.add('active');dts[cur].classList.add('active');}
+setInterval(()=>goS(cur+1),5000);
+
+function sP(e,id){
+  document.querySelectorAll('.ptb').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tpane').forEach(p=>p.classList.remove('on'));
+  e.target.classList.add('on');
+  document.getElementById('prog-'+id).classList.add('on');
+}
+
+window.addEventListener('scroll',()=>{document.getElementById('btt').classList.toggle('show',window.scrollY>500);});
+
+document.getElementById('brgr').addEventListener('click',function(){
+  const m=document.getElementById('nmenu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  if(!open){m.style.flexDirection='column';m.style.position='absolute';m.style.top='72px';m.style.left='0';m.style.right='0';m.style.background='#fff';m.style.padding='16px';m.style.boxShadow='0 10px 30px rgba(0,0,0,.1)';m.style.zIndex='999';}
+});
+</script>
+</body>
+</html>
